@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Northloop — Audit your AI agents before they cost you</title>
+    <meta
+      name="description"
+      content="Northloop audits AI-agent workflows for operations teams: stale permissions, unapproved tool access, runaway loops, and drifting cost — reported weekly, with an owner for every finding."
+    />
+    <meta name="theme-color" content="#f7f4ec" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Northloop — Audit your AI agents before they cost you" />
+    <meta
+      property="og:description"
+      content="A weekly audit of permissions, tool access, loops, and cost across your agent fleet. Built for operations teams."
+    />
+    <meta property="og:site_name" content="Northloop" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Northloop — Audit your AI agents before they cost you" />
+    <meta
+      name="twitter:description"
+      content="A weekly audit of permissions, tool access, loops, and cost across your agent fleet."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%231d5c43' stroke-width='3'/%3E%3Cpath d='M16 5v7' stroke='%23b7791f' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="#top" aria-label="Northloop — back to top">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-name">Northloop</span>
+          <span class="brand-note">Agent audit</span>
+        </a>
+
+        <button
+          class="menu-button"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          data-menu-button
+        >
+          <span class="menu-button-label">Menu</span>
+          <span class="menu-button-bars" aria-hidden="true"><span></span><span></span></span>
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="Primary" data-site-nav>
+          <a href="#checks">What we check</a>
+          <a href="#calculator">Waste calculator</a>
+          <a href="#how">How it works</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+          <a class="nav-cta" href="#get-started">Get first report</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero" id="top" aria-labelledby="hero-heading">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="kicker"><span>Vol. 01</span> The weekly agent audit</p>
+            <h1 id="hero-heading">Know what your agents are doing.</h1>
+            <p class="lede">
+              Northloop audits AI-agent workflows for operations teams — stale permissions,
+              unapproved tool access, runaway loops, and cost drift — and puts a named owner
+              next to every finding.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#get-started">Get your first report</a>
+              <a class="button button-quiet" href="#calculator">Estimate your waste</a>
+            </div>
+            <p class="hero-fineprint">
+              First report in two working days. Reads run metadata only — no prompts, no
+              customer data, nothing in your execution path.
+            </p>
+          </div>
+
+          <figure class="report" aria-label="Example Northloop weekly audit report">
+            <figcaption class="report-head">
+              <span class="report-title">Weekly audit — Fleet 04</span>
+              <span class="report-date">Week of 8 Dec</span>
+            </figcaption>
+            <div class="report-score">
+              <div>
+                <span class="score-value">72</span>
+                <span class="score-unit">/ 100 fleet health</span>
+              </div>
+              <p class="score-note">Down 6 — two new unapproved tools since Tuesday.</p>
+            </div>
+            <ul class="report-rows">
+              <li>
+                <span class="row-label">Permissions drift</span>
+                <span class="row-detail">3 grants unused 90+ days</span>
+                <span class="chip chip-review">Review</span>
+              </li>
+              <li>
+                <span class="row-label">Tool access</span>
+                <span class="row-detail">2 tools, no approver on file</span>
+                <span class="chip chip-action">Action</span>
+              </li>
+              <li>
+                <span class="row-label">Loop guard</span>
+                <span class="row-detail">1 retry loop, capped Fri 02:14</span>
+                <span class="chip chip-ok">Fixed</span>
+              </li>
+              <li>
+                <span class="row-label">Cost per outcome</span>
+                <span class="row-detail">$0.61, up 9% week on week</span>
+                <span class="chip chip-review">Review</span>
+              </li>
+            </ul>
+            <div class="report-chart">
+              <p class="chart-caption" id="chart-caption">
+                Daily agent spend, last 7 days — hatched portion flagged as waste
+              </p>
+              <div
+                class="bars"
+                role="img"
+                aria-labelledby="chart-caption"
+                aria-label="Bar chart: spend rises through the week, with roughly a fifth flagged as waste each day."
+              >
+                <div class="bar" style="--h: 46%"><span class="bar-waste"></span><span class="bar-day">Mon</span></div>
+                <div class="bar" style="--h: 58%"><span class="bar-waste"></span><span class="bar-day">Tue</span></div>
+                <div class="bar" style="--h: 52%"><span class="bar-waste"></span><span class="bar-day">Wed</span></div>
+                <div class="bar" style="--h: 71%"><span class="bar-waste"></span><span class="bar-day">Thu</span></div>
+                <div class="bar" style="--h: 84%"><span class="bar-waste"></span><span class="bar-day">Fri</span></div>
+                <div class="bar" style="--h: 38%"><span class="bar-waste"></span><span class="bar-day">Sat</span></div>
+                <div class="bar" style="--h: 44%"><span class="bar-waste"></span><span class="bar-day">Sun</span></div>
+              </div>
+            </div>
+            <p class="report-foot">Owner assigned to each finding · Next report Monday 07:00</p>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Proof strip -->
+      <section class="proof" aria-label="Results from operations teams">
+        <div class="wrap">
+          <dl class="proof-numbers">
+            <div>
+              <dt>Median waste found, first report</dt>
+              <dd>18% <span>of agent spend</span></dd>
+            </div>
+            <div>
+              <dt>Stale permissions revoked in month one</dt>
+              <dd>1,240 <span>across audited fleets</span></dd>
+            </div>
+            <div>
+              <dt>Time to first report</dt>
+              <dd>2 days <span>from log connection</span></dd>
+            </div>
+          </dl>
+          <div class="proof-quotes">
+            <blockquote>
+              <p>
+                “The first report found a billing tool nobody remembered approving. That one
+                line paid for the year.”
+              </p>
+              <footer>Ops lead, 240-person logistics firm</footer>
+            </blockquote>
+            <blockquote>
+              <p>
+                “We stopped arguing about the agent bill. Every increase now arrives with a
+                reason and a name attached.”
+              </p>
+              <footer>Head of support operations, B2B software company</footer>
+            </blockquote>
+          </div>
+        </div>
+      </section>
+
+      <!-- What we check -->
+      <section class="section" id="checks" aria-labelledby="checks-heading">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="section-number" aria-hidden="true">§ 1</p>
+            <div>
+              <h2 id="checks-heading">What we check, every week</h2>
+              <p class="section-intro">
+                Four checks, run on the logs your agents already produce. Each finding comes
+                with the runs behind it and the smallest fix that closes it.
+              </p>
+            </div>
+          </div>
+          <ol class="check-list" data-check-list></ol>
+        </div>
+      </section>
+
+      <!-- Calculator -->
+      <section class="section section-ruled" id="calculator" aria-labelledby="calculator-heading">
+        <div class="wrap calc-grid">
+          <div>
+            <div class="section-head">
+              <p class="section-number" aria-hidden="true">§ 2</p>
+              <div>
+                <h2 id="calculator-heading">What is unaudited spend costing you?</h2>
+                <p class="section-intro">
+                  A rough estimate, using the 18% median waste rate from first Northloop
+                  reports — loops, retries, and over-scoped runs included.
+                </p>
+              </div>
+            </div>
+            <form class="calc-form" data-calculator novalidate>
+              <div class="field">
+                <label for="calc-agents">
+                  Agents in production
+                  <output for="calc-agents" data-output="agents">24</output>
+                </label>
+                <input id="calc-agents" name="agents" type="range" min="1" max="200" step="1" value="24" />
+                <p class="field-hint">Count every agent that runs at least weekly.</p>
+              </div>
+              <div class="field">
+                <label for="calc-runs">
+                  Runs per agent, per day
+                  <output for="calc-runs" data-output="runs">180</output>
+                </label>
+                <input id="calc-runs" name="runs" type="range" min="10" max="2000" step="10" value="180" />
+                <p class="field-hint">Retries count as runs — that is rather the point.</p>
+              </div>
+              <div class="field">
+                <label for="calc-cost">
+                  Average cost per run (USD)
+                  <output for="calc-cost" data-output="cost">$0.42</output>
+                </label>
+                <input id="calc-cost" name="cost" type="range" min="0.05" max="3" step="0.01" value="0.42" />
+                <p class="field-hint">Model, tool, and infrastructure cost combined.</p>
+              </div>
+            </form>
+          </div>
+
+          <aside class="calc-result" aria-live="polite">
+            <p class="calc-result-label">Estimated monthly agent spend</p>
+            <p class="calc-spend" data-result="spend">$54,432</p>
+            <hr />
+            <p class="calc-result-label">Estimated recoverable waste</p>
+            <p class="calc-waste" data-result="waste">$9,798<span> / month</span></p>
+            <p class="calc-note" data-result="note">
+              That is roughly $117,573 a year running without an owner.
+            </p>
+            <a class="button button-primary" href="#get-started">Audit my fleet</a>
+            <p class="calc-fineprint">
+              Estimate only: agents × runs × 30 days × cost × 18% waste rate. Your first
+              report replaces the estimate with your actual numbers.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- How it works -->
+      <section class="section" id="how" aria-labelledby="how-heading">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="section-number" aria-hidden="true">§ 3</p>
+            <div>
+              <h2 id="how-heading">From logs to a report in three steps</h2>
+            </div>
+          </div>
+          <ol class="steps">
+            <li>
+              <span class="step-number" aria-hidden="true">1</span>
+              <h3>Connect your run logs</h3>
+              <p>
+                Point Northloop at the structured logs or webhooks your agents already emit.
+                Read-only, metadata only, about twenty minutes of engineering time.
+              </p>
+            </li>
+            <li>
+              <span class="step-number" aria-hidden="true">2</span>
+              <h3>Read the first report</h3>
+              <p>
+                Within two working days: permissions, tool access, loops, and cost for the
+                last 30 days, each finding ranked by risk and spend.
+              </p>
+            </li>
+            <li>
+              <span class="step-number" aria-hidden="true">3</span>
+              <h3>Assign, fix, verify</h3>
+              <p>
+                Owners close findings in your own systems. The next report verifies each fix —
+                or shows exactly why it is still open.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Pricing -->
+      <section class="section section-ruled" id="pricing" aria-labelledby="pricing-heading">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="section-number" aria-hidden="true">§ 4</p>
+            <div>
+              <h2 id="pricing-heading">Pricing, in plain figures</h2>
+              <p class="section-intro">
+                Every plan includes the first report and a 30-day money-back guarantee.
+                Annual billing saves 20%.
+              </p>
+            </div>
+          </div>
+
+          <div class="billing-toggle">
+            <span id="billing-label">Billing period</span>
+            <div class="toggle-group" role="group" aria-labelledby="billing-label">
+              <button type="button" data-billing="monthly" aria-pressed="true">Monthly</button>
+              <button type="button" data-billing="annual" aria-pressed="false">
+                Annual <span class="toggle-save">−20%</span>
+              </button>
+            </div>
+            <p class="billing-note" data-billing-note>Prices in USD, billed monthly.</p>
+          </div>
+
+          <div class="pricing-grid" data-pricing-grid></div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section" id="faq" aria-labelledby="faq-heading">
+        <div class="wrap faq-grid">
+          <div class="section-head">
+            <p class="section-number" aria-hidden="true">§ 5</p>
+            <div>
+              <h2 id="faq-heading">Questions operations teams ask us</h2>
+              <p class="section-intro">
+                Something else on your mind?
+                <a href="#get-started">Ask in the form below</a> — a person replies, not an agent.
+              </p>
+            </div>
+          </div>
+          <div class="faq-list" data-faq-list></div>
+        </div>
+      </section>
+
+      <!-- Final CTA -->
+      <section class="cta" id="get-started" aria-labelledby="cta-heading">
+        <div class="wrap cta-grid">
+          <div>
+            <h2 id="cta-heading">Get your first audit report this week.</h2>
+            <p>
+              Tell us where to send it. We reply within one working day with connection
+              instructions and a short call to scope your fleet — no deck, no pressure.
+            </p>
+          </div>
+          <form class="cta-form" data-cta-form novalidate>
+            <label for="cta-email">Work email</label>
+            <div class="cta-form-row">
+              <input
+                id="cta-email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                inputmode="email"
+                placeholder="you@company.com"
+                aria-describedby="cta-message"
+                required
+              />
+              <button class="button button-primary" type="submit">Request report</button>
+            </div>
+            <p class="cta-message" id="cta-message" role="status" aria-live="polite"></p>
+            <p class="cta-fineprint">One email to start. No newsletter, no list-selling, ever.</p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div>
+          <a class="brand brand-footer" href="#top" aria-label="Northloop — back to top">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span class="brand-name">Northloop</span>
+          </a>
+          <p class="footer-note">
+            The weekly audit for AI-agent fleets. Permissions, tool access, loops, and cost —
+            with an owner for every finding.
+          </p>
+        </div>
+        <nav aria-label="Footer">
+          <h3 class="footer-heading">On this page</h3>
+          <ul>
+            <li><a href="#checks">What we check</a></li>
+            <li><a href="#calculator">Waste calculator</a></li>
+            <li><a href="#how">How it works</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h3 class="footer-heading">Start</h3>
+          <ul>
+            <li><a href="#get-started">Get your first report</a></li>
+            <li><a href="#top">Back to top</a></li>
+          </ul>
+          <p class="footer-legal">© 2026 Northloop. An original brand concept.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

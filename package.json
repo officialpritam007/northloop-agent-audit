@@ -1,0 +1,1 @@
+{"description":"Northloop — landing page for a B2B SaaS that audits AI-agent workflows for operations teams.","devDependencies":{"typescript":"^5.7.2","vite":"^6.0.7"},"name":"northloop-agent-audit","private":true,"scripts":{"build":"tsc --noEmit && vite build","dev":"vite","preview":"vite preview"},"type":"module","version":"1.0.0"}
