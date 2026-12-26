@@ -1,407 +1,402 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Northloop — Audit your AI agents before they cost you</title>
-    <meta
-      name="description"
-      content="Northloop audits AI-agent workflows for operations teams: stale permissions, unapproved tool access, runaway loops, and drifting cost — reported weekly, with an owner for every finding."
-    />
-    <meta name="theme-color" content="#f7f4ec" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Northloop — Audit your AI agents before they cost you" />
-    <meta
-      property="og:description"
-      content="A weekly audit of permissions, tool access, loops, and cost across your agent fleet. Built for operations teams."
-    />
-    <meta property="og:site_name" content="Northloop" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Northloop — Audit your AI agents before they cost you" />
-    <meta
-      name="twitter:description"
-      content="A weekly audit of permissions, tool access, loops, and cost across your agent fleet."
-    />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%231d5c43' stroke-width='3'/%3E%3Cpath d='M16 5v7' stroke='%23b7791f' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"
-    />
-  </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to main content</a>
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Northloop — Every agent run, accounted for</title>
+<meta name="description" content="Northloop audits AI-agent fleets for operations teams: stale permissions, unapproved tools, runaway loops and cost drift — one forensic report, every Monday, with an owner on every finding."/>
+<meta name="theme-color" content="#0b0c0d"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='24' height='24' fill='none' stroke='%23e63a2e' stroke-width='3'/%3E%3C/svg%3E"/>
+<meta name="robots" content="index, follow"/>
+<link rel="canonical" href="https://northloop.in/"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Northloop — Every agent run, accounted for"/>
+<meta property="og:description" content="Northloop audits AI-agent fleets for operations teams: stale permissions, unapproved tools, runaway loops and cost drift — one forensic report, every Monday, with an owner on every finding."/>
+<meta property="og:image" content="https://northloop.in/og.jpg"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Northloop — Every agent run, accounted for"/>
+<meta name="twitter:description" content="Northloop audits AI-agent fleets for operations teams: stale permissions, unapproved tools, runaway loops and cost drift — one forensic report, every Monday, with an owner on every finding."/>
+<meta name="twitter:image" content="https://northloop.in/og.jpg"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Northloop","url":"https://northloop.in/","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Weekly forensic audits of AI-agent fleets: permissions, tools, loops and cost per outcome.","offers":{"@type":"Offer","price":"490","priceCurrency":"USD"}}</script>
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%20%22Northloop%20%E2%80%94%20Every%20agent%20run%2C%20accounted%20for%22%2C%20%22short_name%22%3A%20%22Northloop%22%2C%20%22start_url%22%3A%20%22%2F%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22background_color%22%3A%20%22%230b0c0d%22%2C%20%22theme_color%22%3A%20%22%230b0c0d%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22https%3A%2F%2Fnorthloop.in%2Fog.jpg%22%2C%20%22sizes%22%3A%20%22any%22%2C%20%22type%22%3A%20%22image%2Fjpeg%22%7D%5D%7D"/>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+</head>
+<body>
+<a class="skip-link" href="#top">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="#top"><span class="brand-box" aria-hidden="true"></span>NORTHLOOP<span class="brand-sub">/ AGENT AUDIT</span></a>
+  <nav aria-label="Primary">
+    <a href="#findings">Findings</a><a href="#evidence">Evidence</a>
+    <a href="#audit">Run an audit</a><a href="#replay">Trace replay</a><a href="#pricing">Pricing</a>
+  </nav>
+  <p class="topbar-status"><i aria-hidden="true"></i>Systems nominal · Report 07:00 Mon</p>
+  <a class="topbar-cta" href="#start">First report →</a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileNav">Menu</button>
+</header>
+<nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+  <a href="#findings">Findings</a><a href="#evidence">Evidence</a>
+  <a href="#audit">Run an audit</a><a href="#replay">Trace replay</a><a href="#pricing">Pricing</a><a href="#start">First report</a>
+</nav>
 
-    <header class="site-header">
-      <div class="wrap header-inner">
-        <a class="brand" href="#top" aria-label="Northloop — back to top">
-          <span class="brand-mark" aria-hidden="true"></span>
-          <span class="brand-name">Northloop</span>
-          <span class="brand-note">Agent audit</span>
-        </a>
-
-        <button
-          class="menu-button"
-          type="button"
-          aria-expanded="false"
-          aria-controls="site-nav"
-          data-menu-button
-        >
-          <span class="menu-button-label">Menu</span>
-          <span class="menu-button-bars" aria-hidden="true"><span></span><span></span></span>
-        </button>
-
-        <nav class="site-nav" id="site-nav" aria-label="Primary" data-site-nav>
-          <a href="#checks">What we check</a>
-          <a href="#calculator">Waste calculator</a>
-          <a href="#how">How it works</a>
-          <a href="#pricing">Pricing</a>
-          <a href="#faq">FAQ</a>
-          <a class="nav-cta" href="#get-started">Get first report</a>
-        </nav>
+<main id="top">
+  <section class="hero">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="file-line reveal">FILE 04 — FLEET AUDIT · WEEKLY · READ-ONLY</p>
+        <h1 class="hero-title">Your agents<br/>are spending.<br/><span class="red">Prove</span> it was<br/>worth it.</h1>
+        <p class="lede reveal">Northloop reads the run logs your agents already produce and returns a forensic account: who had permission, which tools ran unapproved, where loops burned money, and what each outcome actually cost. Every finding carries a name.</p>
+        <div class="hero-actions reveal">
+          <a class="btn-red" href="#audit">Run the numbers</a>
+          <a class="btn-ghost" href="#findings">Read a finding</a>
+        </div>
+        <dl class="hero-stats reveal">
+          <div><dt>Median waste, first report</dt><dd>18%</dd></div>
+          <div><dt>Stale grants revoked, month one</dt><dd>1,240</dd></div>
+          <div><dt>Log connection to report</dt><dd>2 days</dd></div>
+        </dl>
       </div>
-    </header>
-
-    <main id="main">
-      <!-- Hero -->
-      <section class="hero" id="top" aria-labelledby="hero-heading">
-        <div class="wrap hero-grid">
-          <div class="hero-copy">
-            <p class="kicker"><span>Vol. 01</span> The weekly agent audit</p>
-            <h1 id="hero-heading">Know what your agents are doing.</h1>
-            <p class="lede">
-              Northloop audits AI-agent workflows for operations teams — stale permissions,
-              unapproved tool access, runaway loops, and cost drift — and puts a named owner
-              next to every finding.
-            </p>
-            <div class="hero-actions">
-              <a class="button button-primary" href="#get-started">Get your first report</a>
-              <a class="button button-quiet" href="#calculator">Estimate your waste</a>
-            </div>
-            <p class="hero-fineprint">
-              First report in two working days. Reads run metadata only — no prompts, no
-              customer data, nothing in your execution path.
-            </p>
-          </div>
-
-          <figure class="report" aria-label="Example Northloop weekly audit report">
-            <figcaption class="report-head">
-              <span class="report-title">Weekly audit — Fleet 04</span>
-              <span class="report-date">Week of 8 Dec</span>
-            </figcaption>
-            <div class="report-score">
-              <div>
-                <span class="score-value">72</span>
-                <span class="score-unit">/ 100 fleet health</span>
-              </div>
-              <p class="score-note">Down 6 — two new unapproved tools since Tuesday.</p>
-            </div>
-            <ul class="report-rows">
-              <li>
-                <span class="row-label">Permissions drift</span>
-                <span class="row-detail">3 grants unused 90+ days</span>
-                <span class="chip chip-review">Review</span>
-              </li>
-              <li>
-                <span class="row-label">Tool access</span>
-                <span class="row-detail">2 tools, no approver on file</span>
-                <span class="chip chip-action">Action</span>
-              </li>
-              <li>
-                <span class="row-label">Loop guard</span>
-                <span class="row-detail">1 retry loop, capped Fri 02:14</span>
-                <span class="chip chip-ok">Fixed</span>
-              </li>
-              <li>
-                <span class="row-label">Cost per outcome</span>
-                <span class="row-detail">$0.61, up 9% week on week</span>
-                <span class="chip chip-review">Review</span>
-              </li>
+      <div class="stage" id="heroStage" aria-label="Photograph of an operations control room at night. Move your pointer to inspect the report.">
+        <div class="plane" id="heroPlane">
+          <img class="plane-img" src="./src/assets/control-room.jpg" alt="A dark operations room, three monitors tracing agent activity with one signal-red line"/ loading="lazy" decoding="async">
+          <article class="report-plate" data-depth="70">
+            <header><span>WEEKLY AUDIT — FLEET 04</span><span class="red">● 3 OPEN</span></header>
+            <p class="score"><strong id="heroScore">72</strong><span>/100 fleet health<br/>−6 this week</span></p>
+            <ul>
+              <li><span>Permissions drift</span><b class="sev sev-med">REVIEW</b></li>
+              <li><span>2 tools, no approver</span><b class="sev sev-high">ACTION</b></li>
+              <li><span>Retry loop, capped 02:14</span><b class="sev sev-ok">CLOSED</b></li>
+              <li><span>Cost / outcome $0.61</span><b class="sev sev-med">+9%</b></li>
             </ul>
-            <div class="report-chart">
-              <p class="chart-caption" id="chart-caption">
-                Daily agent spend, last 7 days — hatched portion flagged as waste
-              </p>
-              <div
-                class="bars"
-                role="img"
-                aria-labelledby="chart-caption"
-                aria-label="Bar chart: spend rises through the week, with roughly a fifth flagged as waste each day."
-              >
-                <div class="bar" style="--h: 46%"><span class="bar-waste"></span><span class="bar-day">Mon</span></div>
-                <div class="bar" style="--h: 58%"><span class="bar-waste"></span><span class="bar-day">Tue</span></div>
-                <div class="bar" style="--h: 52%"><span class="bar-waste"></span><span class="bar-day">Wed</span></div>
-                <div class="bar" style="--h: 71%"><span class="bar-waste"></span><span class="bar-day">Thu</span></div>
-                <div class="bar" style="--h: 84%"><span class="bar-waste"></span><span class="bar-day">Fri</span></div>
-                <div class="bar" style="--h: 38%"><span class="bar-waste"></span><span class="bar-day">Sat</span></div>
-                <div class="bar" style="--h: 44%"><span class="bar-waste"></span><span class="bar-day">Sun</span></div>
-              </div>
-            </div>
-            <p class="report-foot">Owner assigned to each finding · Next report Monday 07:00</p>
-          </figure>
-        </div>
-      </section>
-
-      <!-- Proof strip -->
-      <section class="proof" aria-label="Results from operations teams">
-        <div class="wrap">
-          <dl class="proof-numbers">
-            <div>
-              <dt>Median waste found, first report</dt>
-              <dd>18% <span>of agent spend</span></dd>
-            </div>
-            <div>
-              <dt>Stale permissions revoked in month one</dt>
-              <dd>1,240 <span>across audited fleets</span></dd>
-            </div>
-            <div>
-              <dt>Time to first report</dt>
-              <dd>2 days <span>from log connection</span></dd>
-            </div>
-          </dl>
-          <div class="proof-quotes">
-            <blockquote>
-              <p>
-                “The first report found a billing tool nobody remembered approving. That one
-                line paid for the year.”
-              </p>
-              <footer>Ops lead, 240-person logistics firm</footer>
-            </blockquote>
-            <blockquote>
-              <p>
-                “We stopped arguing about the agent bill. Every increase now arrives with a
-                reason and a name attached.”
-              </p>
-              <footer>Head of support operations, B2B software company</footer>
-            </blockquote>
-          </div>
-        </div>
-      </section>
-
-      <!-- What we check -->
-      <section class="section" id="checks" aria-labelledby="checks-heading">
-        <div class="wrap">
-          <div class="section-head">
-            <p class="section-number" aria-hidden="true">§ 1</p>
-            <div>
-              <h2 id="checks-heading">What we check, every week</h2>
-              <p class="section-intro">
-                Four checks, run on the logs your agents already produce. Each finding comes
-                with the runs behind it and the smallest fix that closes it.
-              </p>
-            </div>
-          </div>
-          <ol class="check-list" data-check-list></ol>
-        </div>
-      </section>
-
-      <!-- Calculator -->
-      <section class="section section-ruled" id="calculator" aria-labelledby="calculator-heading">
-        <div class="wrap calc-grid">
-          <div>
-            <div class="section-head">
-              <p class="section-number" aria-hidden="true">§ 2</p>
-              <div>
-                <h2 id="calculator-heading">What is unaudited spend costing you?</h2>
-                <p class="section-intro">
-                  A rough estimate, using the 18% median waste rate from first Northloop
-                  reports — loops, retries, and over-scoped runs included.
-                </p>
-              </div>
-            </div>
-            <form class="calc-form" data-calculator novalidate>
-              <div class="field">
-                <label for="calc-agents">
-                  Agents in production
-                  <output for="calc-agents" data-output="agents">24</output>
-                </label>
-                <input id="calc-agents" name="agents" type="range" min="1" max="200" step="1" value="24" />
-                <p class="field-hint">Count every agent that runs at least weekly.</p>
-              </div>
-              <div class="field">
-                <label for="calc-runs">
-                  Runs per agent, per day
-                  <output for="calc-runs" data-output="runs">180</output>
-                </label>
-                <input id="calc-runs" name="runs" type="range" min="10" max="2000" step="10" value="180" />
-                <p class="field-hint">Retries count as runs — that is rather the point.</p>
-              </div>
-              <div class="field">
-                <label for="calc-cost">
-                  Average cost per run (USD)
-                  <output for="calc-cost" data-output="cost">$0.42</output>
-                </label>
-                <input id="calc-cost" name="cost" type="range" min="0.05" max="3" step="0.01" value="0.42" />
-                <p class="field-hint">Model, tool, and infrastructure cost combined.</p>
-              </div>
-            </form>
-          </div>
-
-          <aside class="calc-result" aria-live="polite">
-            <p class="calc-result-label">Estimated monthly agent spend</p>
-            <p class="calc-spend" data-result="spend">$54,432</p>
-            <hr />
-            <p class="calc-result-label">Estimated recoverable waste</p>
-            <p class="calc-waste" data-result="waste">$9,798<span> / month</span></p>
-            <p class="calc-note" data-result="note">
-              That is roughly $117,573 a year running without an owner.
-            </p>
-            <a class="button button-primary" href="#get-started">Audit my fleet</a>
-            <p class="calc-fineprint">
-              Estimate only: agents × runs × 30 days × cost × 18% waste rate. Your first
-              report replaces the estimate with your actual numbers.
-            </p>
-          </aside>
-        </div>
-      </section>
-
-      <!-- How it works -->
-      <section class="section" id="how" aria-labelledby="how-heading">
-        <div class="wrap">
-          <div class="section-head">
-            <p class="section-number" aria-hidden="true">§ 3</p>
-            <div>
-              <h2 id="how-heading">From logs to a report in three steps</h2>
-            </div>
-          </div>
-          <ol class="steps">
-            <li>
-              <span class="step-number" aria-hidden="true">1</span>
-              <h3>Connect your run logs</h3>
-              <p>
-                Point Northloop at the structured logs or webhooks your agents already emit.
-                Read-only, metadata only, about twenty minutes of engineering time.
-              </p>
-            </li>
-            <li>
-              <span class="step-number" aria-hidden="true">2</span>
-              <h3>Read the first report</h3>
-              <p>
-                Within two working days: permissions, tool access, loops, and cost for the
-                last 30 days, each finding ranked by risk and spend.
-              </p>
-            </li>
-            <li>
-              <span class="step-number" aria-hidden="true">3</span>
-              <h3>Assign, fix, verify</h3>
-              <p>
-                Owners close findings in your own systems. The next report verifies each fix —
-                or shows exactly why it is still open.
-              </p>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <!-- Pricing -->
-      <section class="section section-ruled" id="pricing" aria-labelledby="pricing-heading">
-        <div class="wrap">
-          <div class="section-head">
-            <p class="section-number" aria-hidden="true">§ 4</p>
-            <div>
-              <h2 id="pricing-heading">Pricing, in plain figures</h2>
-              <p class="section-intro">
-                Every plan includes the first report and a 30-day money-back guarantee.
-                Annual billing saves 20%.
-              </p>
-            </div>
-          </div>
-
-          <div class="billing-toggle">
-            <span id="billing-label">Billing period</span>
-            <div class="toggle-group" role="group" aria-labelledby="billing-label">
-              <button type="button" data-billing="monthly" aria-pressed="true">Monthly</button>
-              <button type="button" data-billing="annual" aria-pressed="false">
-                Annual <span class="toggle-save">−20%</span>
-              </button>
-            </div>
-            <p class="billing-note" data-billing-note>Prices in USD, billed monthly.</p>
-          </div>
-
-          <div class="pricing-grid" data-pricing-grid></div>
-        </div>
-      </section>
-
-      <!-- FAQ -->
-      <section class="section" id="faq" aria-labelledby="faq-heading">
-        <div class="wrap faq-grid">
-          <div class="section-head">
-            <p class="section-number" aria-hidden="true">§ 5</p>
-            <div>
-              <h2 id="faq-heading">Questions operations teams ask us</h2>
-              <p class="section-intro">
-                Something else on your mind?
-                <a href="#get-started">Ask in the form below</a> — a person replies, not an agent.
-              </p>
-            </div>
-          </div>
-          <div class="faq-list" data-faq-list></div>
-        </div>
-      </section>
-
-      <!-- Final CTA -->
-      <section class="cta" id="get-started" aria-labelledby="cta-heading">
-        <div class="wrap cta-grid">
-          <div>
-            <h2 id="cta-heading">Get your first audit report this week.</h2>
-            <p>
-              Tell us where to send it. We reply within one working day with connection
-              instructions and a short call to scope your fleet — no deck, no pressure.
-            </p>
-          </div>
-          <form class="cta-form" data-cta-form novalidate>
-            <label for="cta-email">Work email</label>
-            <div class="cta-form-row">
-              <input
-                id="cta-email"
-                name="email"
-                type="email"
-                autocomplete="email"
-                inputmode="email"
-                placeholder="you@company.com"
-                aria-describedby="cta-message"
-                required
-              />
-              <button class="button button-primary" type="submit">Request report</button>
-            </div>
-            <p class="cta-message" id="cta-message" role="status" aria-live="polite"></p>
-            <p class="cta-fineprint">One email to start. No newsletter, no list-selling, ever.</p>
-          </form>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="wrap footer-grid">
-        <div>
-          <a class="brand brand-footer" href="#top" aria-label="Northloop — back to top">
-            <span class="brand-mark" aria-hidden="true"></span>
-            <span class="brand-name">Northloop</span>
-          </a>
-          <p class="footer-note">
-            The weekly audit for AI-agent fleets. Permissions, tool access, loops, and cost —
-            with an owner for every finding.
-          </p>
-        </div>
-        <nav aria-label="Footer">
-          <h3 class="footer-heading">On this page</h3>
-          <ul>
-            <li><a href="#checks">What we check</a></li>
-            <li><a href="#calculator">Waste calculator</a></li>
-            <li><a href="#how">How it works</a></li>
-            <li><a href="#pricing">Pricing</a></li>
-            <li><a href="#faq">FAQ</a></li>
-          </ul>
-        </nav>
-        <div>
-          <h3 class="footer-heading">Start</h3>
-          <ul>
-            <li><a href="#get-started">Get your first report</a></li>
-            <li><a href="#top">Back to top</a></li>
-          </ul>
-          <p class="footer-legal">© 2026 Northloop. An original brand concept.</p>
+            <footer>Owner on every line · Next report Mon 07:00</footer>
+          </article>
+          <div class="stamp" data-depth="110" aria-hidden="true">AUDITED</div>
         </div>
       </div>
-    </footer>
+    </div>
+    <div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack">
+      <span>STALE GRANT — billing:write, unused 94 days</span><span>UNAPPROVED TOOL — web-scraper v2, 311 runs</span>
+      <span>LOOP CAPPED — retry storm, $412 recovered</span><span>COST DRIFT — support fleet +9% WoW</span>
+      <span>OWNER ASSIGNED — every finding, every week</span>
+    </div></div>
+  </section>
 
-    <script type="module" src="/src/main.ts"></script>
-  </body>
+  <section class="section" id="findings">
+    <div class="sec-head reveal"><span class="sec-tag">§1 / FINDINGS</span>
+      <h2>Four checks.<br/>No adjectives.</h2>
+      <p>Each check runs on metadata only — no prompts, no customer data, nothing in your execution path. Findings arrive ranked by risk and spend, with the runs behind them attached.</p></div>
+    <ol class="findings">
+      <li class="reveal"><span class="f-id">F-01</span><div><h3>Permissions drift</h3><p>Grants that outlived the project that needed them. We list every permission unused for 90 days, who granted it, and the smallest revocation that closes the exposure.</p></div><span class="f-metric">Median 31 stale grants / fleet</span></li>
+      <li class="reveal"><span class="f-id">F-02</span><div><h3>Unapproved tool access</h3><p>Tools your agents called that nobody signed off. Each one is traced to its first run, its caller, and the spend it has accumulated since.</p></div><span class="f-metric">Found in 7 of 10 first reports</span></li>
+      <li class="reveal"><span class="f-id">F-03</span><div><h3>Runaway loops</h3><p>Retry storms and self-calling chains, detected by shape rather than by invoice. Capped, costed, and handed to an owner before the next billing cycle.</p></div><span class="f-metric">$412 median loop, capped</span></li>
+      <li class="reveal"><span class="f-id">F-04</span><div><h3>Cost per outcome</h3><p>Not cost per token — cost per resolved ticket, shipped summary, closed case. Drift is flagged with the change that caused it, not just the number.</p></div><span class="f-metric">Drift flagged within 7 days</span></li>
+    </ol>
+    <blockquote class="pull reveal">
+      <p>“The first report found a billing tool nobody remembered approving. That one line paid for the year.”</p>
+      <footer>OPS LEAD — 240-PERSON LOGISTICS FIRM</footer>
+    </blockquote>
+  </section>
+
+  <section class="section evidence-sec" id="evidence">
+    <div class="sec-head reveal"><span class="sec-tag">§2 / EVIDENCE</span>
+      <h2>Drag the<br/>evidence locker.</h2>
+      <p>Every report ships with its working: the runs, the grants, the annotated charts. Turn the locker and inspect the exhibits.</p></div>
+    <div class="drag-hint" aria-hidden="true"><span>← DRAG →</span><span id="dragPos">EXHIBIT 1 / 5</span></div>
+    <div class="carousel-viewport" id="carouselViewport" tabindex="0" role="region" aria-label="Draggable three-dimensional gallery of audit evidence. Use left and right arrow keys to turn.">
+      <div class="carousel" id="carousel">
+        <figure class="panel"><img src="./src/assets/evidence.jpg" alt="Printed audit charts annotated in red beside a server rack"/ loading="lazy" decoding="async"><figcaption><small>EXHIBIT A</small><strong>The annotated week</strong><span>Every spike circled, costed, owned.</span></figcaption></figure>
+        <figure class="panel"><img src="./src/assets/exhibit-night-shift.jpg" alt="An analyst tracing agent activity on dual monitors after dark"/ loading="lazy" decoding="async"><figcaption><small>EXHIBIT B</small><strong>The night shift</strong><span>Loops rarely keep office hours.</span></figcaption></figure>
+        <figure class="panel panel-type"><figcaption><small>EXHIBIT C</small><strong class="big-type">18%<br/><span class="red">waste,</span><br/>median.</strong><span>First reports, trailing twelve months.</span></figcaption></figure>
+        <figure class="panel"><img src="./src/assets/exhibit-red-ink.jpg" alt="A revenue report marked up in pink ink beside printed charts"/ loading="lazy" decoding="async"><figcaption><small>EXHIBIT D</small><strong>Red ink, applied</strong><span>Findings a human has actually read.</span></figcaption></figure>
+        <figure class="panel panel-type panel-red"><figcaption><small>EXHIBIT E</small><strong class="big-type">Zero<br/>prompts<br/>read.</strong><span>Metadata only. By design, not policy.</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section audit-sec" id="audit">
+    <div class="sec-head reveal"><span class="sec-tag">§3 / RUN AN AUDIT</span>
+      <h2>Estimate your<br/>unaudited spend.</h2>
+      <p>Set your fleet's shape, declare what you suspect, and run the audit. The estimate uses the 18% median waste rate from first Northloop reports — your first real report replaces it with your actual numbers.</p></div>
+    <div class="audit-grid">
+      <form class="audit-form reveal" id="auditForm"><label class="lf-hp" aria-hidden="true">Leave this field empty<input type="text" name="website_url_hp" tabindex="-1" autocomplete="off"></label>
+        <div class="field">
+          <label for="agents">Agents in production <output id="agentsOut">24</output></label>
+          <input id="agents" type="range" min="1" max="200" step="1" value="24"/>
+          <div class="range-scale"><span>1</span><span>200</span></div>
+        </div>
+        <div class="field">
+          <label for="runs">Runs per agent, per day <output id="runsOut">180</output></label>
+          <input id="runs" type="range" min="10" max="2000" step="10" value="180"/>
+          <div class="range-scale"><span>10</span><span>2,000 — retries count</span></div>
+        </div>
+        <div class="field">
+          <label for="cost">Average cost per run (USD) <output id="costOut">$0.42</output></label>
+          <input id="cost" type="range" min="0.05" max="3" step="0.01" value="0.42"/>
+          <div class="range-scale"><span>$0.05</span><span>$3.00</span></div>
+        </div>
+        <fieldset><legend>Declared suspicions</legend>
+          <div class="suspect-list">
+            <label class="suspect"><span>Stale permissions<small>Grants nobody has reviewed in a quarter</small></span><input type="checkbox" data-suspect="perms" checked/><i></i></label>
+            <label class="suspect"><span>Unapproved tools<small>Agents calling services off the books</small></span><input type="checkbox" data-suspect="tools" checked/><i></i></label>
+            <label class="suspect"><span>Retry loops<small>Failures that bill you repeatedly</small></span><input type="checkbox" data-suspect="loops"/><i></i></label>
+            <label class="suspect"><span>Cost drift<small>The bill grows; nobody knows why</small></span><input type="checkbox" data-suspect="drift" checked/><i></i></label>
+          </div>
+        </fieldset>
+        <button class="btn-red wide" type="button" id="runAudit">Run audit ▸</button>
+        <p class="scan-line" id="scanLine" role="status" aria-live="polite">Set your fleet shape, then run the audit to see the estimate.</p>
+      </form>
+      <aside class="audit-result reveal" aria-live="polite">
+        <header><span>ESTIMATED FINDINGS</span><span class="red" id="resultStamp">PRELIMINARY</span></header>
+        <div class="health">
+          <p class="health-score"><strong id="healthScore">65</strong><span>/100<br/>fleet health</span></p>
+          <div class="health-bar" role="img" aria-label="Fleet health bar"><i id="healthBar"></i></div>
+        </div>
+        <dl class="result-figures">
+          <div><dt>Monthly agent spend</dt><dd id="spendOut">$54,432</dd></div>
+          <div><dt>Recoverable waste</dt><dd class="red" id="wasteOut">$11,975 / mo</dd></div>
+          <div><dt>Annualised, unowned</dt><dd id="annualOut">$143,700</dd></div>
+        </dl>
+        <ul class="result-findings" id="resultFindings"><li><span>≈31 grants unused 90+ days</span><b>REVIEW</b></li><li><span>≈3 tools with no approver on file</span><b class="red">ACTION</b></li><li><span>Cost per outcome drifting without a cause on record</span><b>REVIEW</b></li></ul>
+        <a class="btn-ghost wide" id="replaceEstimate" href="#start">Replace this estimate with evidence →</a>
+        <p class="fine">Estimate only: agents × runs × 30 days × cost × waste rate, adjusted for declared suspicions. First report in two working days from log connection.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section replay-sec" id="replay">
+    <div class="sec-head reveal"><span class="sec-tag">§4 / TRACE REPLAY</span>
+      <h2>Replay one run.<br/>Watch it spend.</h2>
+      <p>Pick an agent, then scrub its trace minute by minute. Every tool call shows the permission it used, the money it burned and the verdict Northloop would file on Monday. Flagged steps can be assigned an owner and contained on the spot.</p></div>
+    <div class="replay-tabs reveal" role="group" aria-label="Choose an agent trace to replay">
+      <button type="button" class="replay-tab is-on" data-replay-agent="support" aria-pressed="true"><span>AGENT 01</span>Support agent<small>Ticket triage, 06:12 run</small></button>
+      <button type="button" class="replay-tab" data-replay-agent="billing" aria-pressed="false"><span>AGENT 02</span>Billing agent<small>Invoice chase, 02:14 run</small></button>
+      <button type="button" class="replay-tab" data-replay-agent="ops" aria-pressed="false"><span>AGENT 03</span>Ops agent<small>Night deploy watch, 03:47 run</small></button>
+    </div>
+    <div class="replay-grid">
+      <div class="replay-stage reveal" id="replayStage">
+        <div class="replay-plane" id="replayPlane">
+          <img id="replayImg" src="./src/assets/panel-tool-calls.jpg" alt="An operations desk where agent tool calls are traced across screens"/ loading="lazy" decoding="async">
+          <article class="replay-plate">
+            <header><span id="replayPlateAgent">SUPPORT AGENT — TRACE 06:12</span><span class="red" id="replayPlateStep">STEP 1 / 6</span></header>
+            <p class="replay-verdict"><strong id="replayVerdict">ALLOWED</strong><span id="replayVerdictNote">Inside granted scope</span></p>
+            <ul>
+              <li><span>Tool called</span><b id="replayTool">ticket.read</b></li>
+              <li><span>Permission used</span><b id="replayPerm">tickets:read</b></li>
+              <li><span>Cost of this step</span><b id="replayStepCost">$0.04</b></li>
+              <li><span>Running total</span><b class="red" id="replayRunCost">$0.04</b></li>
+            </ul>
+            <footer id="replayPlateFoot">Metadata only · No prompt content read</footer>
+          </article>
+          <div class="replay-stamp" id="replayStamp" aria-hidden="true">REPLAY</div>
+        </div>
+      </div>
+      <div class="replay-console reveal">
+        <p class="replay-clock"><span id="replayClock">06:12:04</span><small id="replayAgentLine">Support agent · ticket triage</small></p>
+        <h3 class="replay-event" id="replayEvent">Reads the overnight ticket queue</h3>
+        <p class="replay-detail" id="replayDetail">Fourteen tickets pulled in one call. The grant matches the job, the cost matches the outcome, and the trace moves on.</p>
+        <div class="replay-exposure">
+          <p><span>Open exposure at this step</span><strong id="replayExposure">12</strong></p>
+          <div class="replay-bar" role="img" aria-label="Open exposure bar"><i id="replayBar"></i></div>
+        </div>
+        <label class="replay-scrub-label" for="replayScrub">Scrub the trace <output id="replayScrubOut">Step 1 of 6</output></label>
+        <input id="replayScrub" type="range" min="0" max="5" step="1" value="0"/>
+        <ol class="replay-dots" id="replayDots" aria-hidden="true"></ol>
+        <div class="replay-controls">
+          <button type="button" class="btn-ghost" id="replayPrev">← Prev step</button>
+          <button type="button" class="btn-red" id="replayPlay">Play replay ▸</button>
+          <button type="button" class="btn-ghost" id="replayNext">Next step →</button>
+        </div>
+        <div class="replay-assign">
+          <label for="replayOwner">Owner for a flagged step
+            <select id="replayOwner">
+              <option>Ops lead</option>
+              <option>Platform engineer</option>
+              <option>Finance owner</option>
+              <option>Support manager</option>
+            </select>
+          </label>
+          <button type="button" class="btn-ghost" id="replayContain" disabled>No action required at this step</button>
+        </div>
+        <dl class="replay-figures">
+          <div><dt>Steps inspected</dt><dd id="replayInspected">1 / 6</dd></div>
+          <div><dt>Open flags</dt><dd class="red" id="replayOpen">0</dd></div>
+          <div><dt>Contained by you</dt><dd id="replayContained">0</dd></div>
+          <div><dt>Monthly, if this run repeats</dt><dd id="replayMonthly">$216</dd></div>
+        </dl>
+        <ul class="replay-log" id="replayLog" aria-live="polite"><li><span>Replay loaded</span><b>READY</b></li></ul>
+        <div class="replay-actions">
+          <a class="btn-red" id="replayCarry" href="#start">Carry this replay into my first report →</a>
+          <button type="button" class="btn-ghost" id="replayReset">Reset replay</button>
+        </div>
+        <p class="fine">Sample traces built from the shapes Northloop finds in first reports. Your Monday report replays your own runs the same way, with the same verdicts and owners.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sys-diagram reveal" aria-label="The audit, in one view">
+    <p class="sys-eyebrow">The audit, in one view</p>
+    <h2 class="sys-title">From fleet noise<br/><em>to a named owner.</em></h2>
+    <div class="sys-track"><article class="sys-node"><span>01</span><h3>Agent fleet</h3><p>Every agent, tool and permission in scope.</p></article><article class="sys-node"><span>02</span><h3>Traces read</h3><p>Runs replayed against policy, cost and intent.</p></article><article class="sys-node"><span>03</span><h3>Findings owned</h3><p>Each issue lands with a person, not a queue.</p></article><article class="sys-node"><span>04</span><h3>Monday report</h3><p>One forensic file. Closed items stay closed.</p></article></div>
+  </section>
+  <section class="section" id="pricing">
+    <div class="sec-head reveal"><span class="sec-tag">§5 / PRICING</span>
+      <h2>Priced per fleet.<br/>Not per seat.</h2>
+      <p>Every plan includes the first report and a 30-day money-back guarantee. Annual billing saves 20%.</p></div>
+    <div class="billing reveal" role="group" aria-label="Billing period">
+      <button type="button" data-billing="monthly" aria-pressed="true" class="is-on">Monthly</button>
+      <button type="button" data-billing="annual" aria-pressed="false">Annual −20%</button>
+      <span id="billingNote">USD, billed monthly.</span>
+    </div>
+    <div class="plans">
+      <article class="plan reveal"><span class="p-id">PLAN 01</span><h3>Watch</h3>
+        <p class="p-price">$<span data-price="490">490</span><small>/ month</small></p>
+        <p>For a first fleet that needs a weekly account of itself.</p>
+        <ul><li>Up to 25 agents</li><li>Weekly report, Mon 07:00</li><li>Permissions + cost checks</li><li>Email delivery</li></ul>
+        <a href="#start" data-plan="watch">Start with Watch →</a></article>
+      <article class="plan plan-main reveal"><span class="p-id">PLAN 02 — MOST FLEETS</span><h3>Audit</h3>
+        <p class="p-price">$<span data-price="1190">1,190</span><small>/ month</small></p>
+        <p>The full forensic account, with owners and verification.</p>
+        <ul><li>Up to 150 agents</li><li>All four checks, weekly</li><li>Loop capping alerts</li><li>Fix verification each report</li></ul>
+        <a href="#start" data-plan="audit">Start with Audit →</a></article>
+      <article class="plan reveal"><span class="p-id">PLAN 03</span><h3>Regulated</h3>
+        <p class="p-price">$<span data-price="2900">2,900</span><small>/ month</small></p>
+        <p>For fleets that answer to auditors of their own.</p>
+        <ul><li>Unlimited agents</li><li>Daily report + evidence export</li><li>Custom retention &amp; region</li><li>Named audit engineer</li></ul>
+        <a href="#start" data-plan="regulated">Talk to us →</a></article>
+    </div>
+    <div class="faq reveal">
+      <details><summary>Exactly what Northloop reads</summary><p>Structured run metadata: timestamps, agent and tool identifiers, permission grants, token and cost figures, outcome codes. Never prompt content, never customer data. The connection is read-only and sits outside your execution path.</p></details>
+      <details><summary>Connection time</summary><p>About twenty minutes of engineering time to point Northloop at your existing logs or webhooks. The first report — covering the trailing 30 days — lands within two working days.</p></details>
+      <details><summary>Who closes the findings</summary><p>Your team, in your own systems. Northloop assigns each finding to a named owner and verifies the fix in the following report — or shows exactly why it is still open.</p></details>
+      <details><summary>When the first report finds nothing</summary><p>Then it says so, with the evidence attached, and the 30-day guarantee means you pay nothing for the reassurance. It has happened twice.</p></details>
+    </div>
+  </section>
+
+  <section class="section start-sec" id="start">
+    <div class="start-grid">
+      <div class="reveal">
+        <span class="sec-tag">§6 / FIRST REPORT</span>
+        <h2 class="start-title">Get the account<br/>of your agents<br/><span class="red">this week.</span></h2>
+        <p class="start-copy">One email starts it. We reply within one working day with connection instructions and a short call to scope your fleet — no deck, no pressure, no newsletter.</p>
+      </div>
+      <form class="start-form reveal" id="startForm" novalidate><label class="lf-hp" aria-hidden="true">Leave this field empty<input type="text" name="website_url_hp" tabindex="-1" autocomplete="off"></label>
+        <label>Work email<input name="email" type="email" required autocomplete="email" inputmode="email"/></label>
+        <label>Fleet size
+          <select name="fleet"><option>1–25 agents</option><option selected>26–150 agents</option><option>151+ agents</option><option>Not in production yet</option></select></label>
+        <label>Biggest suspicion
+          <select name="suspicion"><option>Unapproved tool access</option><option>Stale permissions</option><option>Runaway loops</option><option>Cost drift</option><option>Honestly, no idea</option></select></label>
+        <button class="btn-red wide" type="submit">Request first report ▸</button>
+        <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+        <p class="fine">Metadata only. Read-only. Nothing in your execution path.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p class="footer-word" data-parallax="-0.05">NORTHLOOP</p>
+  <div class="footer-row">
+    <span>Every agent run, accounted for.</span>
+    <nav><a href="#findings">Findings</a><a href="#audit">Run an audit</a><a href="#replay">Trace replay</a><a href="#pricing">Pricing</a><a href="#start">First report</a></nav>
+    <span><a href="mailto:reports@northloop.in">reports@northloop.in</a> · Reports every Monday 07:00<br/>© 2026 NORTHLOOP</span>
+  </div>
+</footer>
+<script type="module" src="/src/main.ts"></script>
+<noscript><p style="padding:1rem;text-align:center">This experience needs JavaScript for booking, galleries and live pricing. Please enable JavaScript, or contact us by email and we will help directly.</p></noscript>
+<!--MOTION-LAYER-V1-->
+<style id="motion-layer-v1">
+html{scroll-behavior:smooth}html,body{overflow-x:clip!important}
+#m-progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:99999;background:linear-gradient(90deg,#d4af37,#fff2b0,#d4af37);box-shadow:0 0 12px #d4af3788;pointer-events:none}
+.m-reveal{opacity:0;transform:translateY(34px) rotateX(6deg);transform-origin:50% 100%;transition:opacity .85s cubic-bezier(.22,1,.36,1),transform .85s cubic-bezier(.22,1,.36,1);will-change:opacity,transform}
+.m-reveal.m-in{opacity:1;transform:none}
+.m-hero-in{animation:mHero 1.1s cubic-bezier(.22,1,.36,1) both}
+@keyframes mHero{from{opacity:0;transform:translateY(44px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(0 0 0 0)}}
+.m-particle{position:absolute;border-radius:50%;background:radial-gradient(circle,#ffe9a8,#d4af3700 70%);pointer-events:none;animation:mFloat linear infinite;z-index:1}
+@keyframes mFloat{0%{transform:translateY(20px);opacity:0}15%{opacity:.9}100%{transform:translateY(-46vh);opacity:0}}
+.m-tilt{transition:transform .35s cubic-bezier(.22,1,.36,1);transform-style:preserve-3d;position:relative}
+.m-tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 48%,transparent 62%);transform:translateX(-120%);transition:transform .8s ease;pointer-events:none;overflow:hidden}
+.m-tilt:hover::after{transform:translateX(120%)}
+a[class*="btn"],button[class*="btn"],a[class*="cta"],button{position:relative;overflow:hidden}
+a[class*="btn"]::before,button[class*="btn"]::before,a[class*="cta"]::before{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:mShine 3.6s ease-in-out infinite;pointer-events:none}
+@keyframes mShine{0%,55%{left:-80%}85%,100%{left:130%}}
+img.m-zoom{transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
+img.m-zoom:hover{transform:scale(1.06)}
+.m-gallery{transition:transform .3s ease-out;will-change:transform}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.m-reveal{opacity:1;transform:none;transition:none}.m-hero-in,.m-particle,a[class*="btn"]::before{animation:none!important}.m-particle{display:none}}
+</style>
+<script id="motion-layer-v1-js">
+(function(){if(window.__motionLayerV1)return;window.__motionLayerV1=1;
+var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var bar=document.createElement('div');bar.id='m-progress';document.body.appendChild(bar);
+addEventListener('scroll',function(){var h=document.documentElement;bar.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-innerHeight)*100)+'%';},{passive:true});
+var h1=document.querySelector('h1');if(h1&&!reduced)h1.classList.add('m-hero-in');
+// floating particles in first section/header
+var hero=document.querySelector('section,header,main');if(hero&&!reduced){if(getComputedStyle(hero).position==='static')hero.style.position='relative';for(var i=0;i<22;i++){var p=document.createElement('span');p.className='m-particle';var s=4+Math.random()*10;p.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(Math.random()*96)+'%;bottom:'+(Math.random()*30)+'%;animation-duration:'+(5+Math.random()*7)+'s;animation-delay:'+(-Math.random()*8)+'s';hero.appendChild(p);}}
+// scroll reveal stagger
+var sel='h2,h3,section article,article,.card,[class*="card"],[class*="tile"],figure,li';
+var els=[].slice.call(document.querySelectorAll(sel)).filter(function(e){return e.offsetParent!==null&&e.getBoundingClientRect().height>0;}).slice(0,220);
+if(reduced){els.forEach(function(e){e.classList.add('m-in')});}
+else{els.forEach(function(e,i){e.classList.add('m-reveal');e.style.transitionDelay=((i%6)*70)+'ms';});
+var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('m-in');io.unobserve(x.target);}});},{threshold:.08,rootMargin:'0px 0px -4% 0px'});
+els.forEach(function(e){io.observe(e);});
+setTimeout(function(){els.forEach(function(e){var r=e.getBoundingClientRect();if(r.top<innerHeight)e.classList.add('m-in');});},1600);}
+// parallax hero images + gallery zoom/skew
+var imgs=[].slice.call(document.querySelectorAll('img'));imgs.forEach(function(im){im.classList.add('m-zoom');});
+var heroImgs=imgs.slice(0,3);
+if(!reduced){var tick=false;addEventListener('scroll',function(){if(tick)return;tick=true;requestAnimationFrame(function(){heroImgs.forEach(function(im){var r=im.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)im.style.translate='0 '+Math.max(-24,Math.min(24,(innerHeight/2-r.top-innerHeight/2)*.04))+'px';});tick=false;});},{passive:true});}
+document.querySelectorAll('[class*="gallery"],[class*="rail"],[class*="track"],[class*="marquee"]').forEach(function(g){g.classList.add('m-gallery');var last=g.scrollLeft||0;g.addEventListener('scroll',function(){var v=(g.scrollLeft-last);last=g.scrollLeft;g.style.transform='skewX('+Math.max(-3,Math.min(3,-v*.06))+'deg)';clearTimeout(g._mt);g._mt=setTimeout(function(){g.style.transform='';},140);},{passive:true});});
+// counters (pure numeric leaf text only)
+document.querySelectorAll('strong,b,span,div,p').forEach(function(e){if(e.children.length)return;var t=(e.textContent||'').trim();var m=t.match(/^([\d,]{1,7})(\+|%|k|K)?$/);if(!m)return;var target=parseInt(m[1].replace(/,/g,''),10);if(!target||target>999999)return;var suffix=m[2]||'';var done=false;var o=new IntersectionObserver(function(en){if(en[0].isIntersecting&&!done){done=true;o.disconnect();if(reduced){e.textContent=t;return;}var st=performance.now();(function step(n){var k=Math.min(1,(n-st)/1400);k=1-Math.pow(1-k,3);e.textContent=Math.round(target*k).toLocaleString('en-IN')+suffix;if(k<1)requestAnimationFrame(step);else e.textContent=t;})(st);}});o.observe(e);});
+// card tilt (pointer only)
+if(!reduced){var tiltEls=document.querySelectorAll('article,.card,[class*="card"],[class*="panel"],[class*="product"],[class*="plan"]');if(!tiltEls.length)tiltEls=document.querySelectorAll('section>div,main>div');tiltEls.forEach(function(c){c.classList.add('m-tilt');c.addEventListener('pointermove',function(ev){var r=c.getBoundingClientRect();var x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;c.style.transform='perspective(900px) rotateY('+(x*8)+'deg) rotateX('+(-y*8)+'deg) translateY(-4px)';});c.addEventListener('pointerleave',function(){c.style.transform='';});});}
+// magnetic CTA
+if(!reduced){document.querySelectorAll('a[class*="btn"],a[class*="cta"],button[class*="btn"]').forEach(function(b){b.addEventListener('pointermove',function(ev){var r=b.getBoundingClientRect();b.style.translate=((ev.clientX-r.left-r.width/2)*.18)+'px '+((ev.clientY-r.top-r.height/2)*.28)+'px';});b.addEventListener('pointerleave',function(){b.style.translate='';});});}
+// modal / FAQ morph + marquee
+document.querySelectorAll('details,[class*="faq"],[class*="accordion"]').forEach(function(f){f.classList.add('m-faq');f.addEventListener('click',function(){f.animate([{transform:'scale(.995)'},{transform:'scale(1)'}],{duration:320,easing:'cubic-bezier(.22,1,.36,1)'});});});
+document.querySelectorAll('dialog,[class*="modal"],[class*="dialog"],[class*="lightbox"],[class*="drawer"],[class*="sheet"]').forEach(function(m){m.classList.add('m-modal');new MutationObserver(function(){if(m.open||m.classList.contains('open')||m.classList.contains('active')||getComputedStyle(m).display!=='none')m.animate([{opacity:0,transform:'translateY(26px) scale(.97)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.22,1,.36,1)'});}).observe(m,{attributes:true,attributeFilter:['open','class','style']});});
+document.querySelectorAll('[class*="marquee"],[class*="ticker"]').forEach(function(m){m.classList.add('m-marquee');if(!reduced&&m.children.length)m.animate([{transform:'translateX(0)'},{transform:'translateX(-2%)'}],{duration:6000,direction:'alternate',iterations:Infinity,easing:'ease-in-out'});});
+
+})();
+</script>
+<!--/MOTION-LAYER-V1-->
+<nav id="lf-legal" aria-label="Legal"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a></nav>
+
+<!-- launch-fix-v1 -->
+<style id="launch-fix-style">
+:focus-visible{outline:3px solid #d9b45b;outline-offset:3px}
+#lf-cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:99999;background:#10251e;color:#f5eedd;border:1px solid #d9b45b;border-radius:16px;padding:16px 18px;font:15px/1.5 system-ui,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.35);display:none;max-width:680px;margin:auto}
+#lf-cookie a{color:#f0cd78}#lf-cookie button{margin:10px 8px 0 0;padding:10px 18px;border-radius:999px;border:1px solid #d9b45b;cursor:pointer;font-weight:700}
+#lf-cookie .lf-accept{background:#d9b45b;color:#10251e}#lf-cookie .lf-decline{background:transparent;color:#f5eedd}
+#lf-legal{padding:22px 16px;text-align:center;font:14px system-ui,sans-serif}
+#lf-legal a{margin:0 10px}
+.lf-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<div id="lf-cookie" role="dialog" aria-label="Cookie consent"><strong>Cookies</strong><br>We use essential storage for site preferences. Read our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms</a>.<br><button type="button" class="lf-accept" id="lf-accept">Accept</button><button type="button" class="lf-decline" id="lf-decline">Decline</button></div>
+<script id="launch-fix-script">
+(function(){
+  // Analytics hook: owner sets a real ID here at deploy time. No ID is invented.
+  window.__ANALYTICS_ID__ = window.__ANALYTICS_ID__ || null;
+  var box=document.getElementById('lf-cookie');
+  try{
+    if(box && !localStorage.getItem('lf-cookie-consent')) box.style.display='block';
+    function set(v){try{localStorage.setItem('lf-cookie-consent',v)}catch(e){} if(box)box.style.display='none';}
+    var a=document.getElementById('lf-accept'), d=document.getElementById('lf-decline');
+    if(a)a.addEventListener('click',function(){set('accepted')});
+    if(d)d.addEventListener('click',function(){set('declined')});
+  }catch(e){ if(box)box.style.display='block'; }
+  document.querySelectorAll('form').forEach(function(f){
+    f.addEventListener('submit',function(ev){
+      var hp=f.querySelector('[name="website_url_hp"]');
+      if(hp && hp.value){ev.preventDefault();return;}
+      var bad=null;
+      f.querySelectorAll('[required]').forEach(function(el){ if(!bad && !String(el.value||'').trim()) bad=el; });
+      var em=f.querySelector('input[type="email"]');
+      if(!bad && em && em.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value)) bad=em;
+      if(bad){ev.preventDefault();bad.focus();bad.setAttribute('aria-invalid','true');}
+    });
+  });
+})();
+</script>
+
+</body>
 </html>
